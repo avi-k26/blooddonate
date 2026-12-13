@@ -170,7 +170,7 @@ $('#sendOtp').onclick = async e => {
       conf = await fb.Au.signInWithPhoneNumber(fb.auth,'+91'+ph,rv);
     }
     $('#otpBox').classList.remove('hide'); say('#gateMsg','OTP sent. Enter it below.');
-  }catch{ say('#gateMsg','Could not send OTP. Check the number and try again.',1); }
+  }catch(err){ console.error(err); say('#gateMsg','Could not send OTP ('+(err&&err.code||'unknown')+').',1); }
   e.target.disabled = false;
 };
 $('#verify').onclick = async e => {
