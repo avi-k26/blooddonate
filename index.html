@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Guwahati Blood Circle</title>
+<style>
+:root{--ink:#1d2127;--mute:#5d6672;--line:#d9dee4;--bg:#f2f4f6;--card:#fff;--red:#a8132a;--redsoft:#fbe9ec;--ok:#1d7a4a;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1d6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font:700 1.7rem/1.15 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h2{font-size:1.1rem;margin:0 0 12px}
+p.sub{color:var(--mute);margin:0 0 18px}
+.banner{background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:8px;font-size:.9rem;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #b8c0c9;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #e7a0ab;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.phone{display:flex;gap:8px}.phone span{padding:11px 12px;background:var(--bg);border:1px solid #b8c0c9;border-radius:8px}
+button{font:inherit;font-weight:600;padding:11px 16px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer;margin-top:14px}
+button.ghost{background:#fff;color:var(--red)}
+button:disabled{opacity:.55;cursor:wait}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{margin:0;flex:1;background:#fff;color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
+.check input{width:auto;margin-top:4px}
+.msg{margin-top:10px;font-size:.92rem;min-height:1.2em}.err{color:#b3261e}.good{color:var(--ok)}
+.donor{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.donor:first-child{border-top:0}
+.bg{height:76px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 1.9rem Georgia,serif}
+.name{font-weight:700}.meta{color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:4px}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-wait{background:var(--warnbg);color:var(--warn)}
+.contact a{display:inline-block;margin:6px 10px 0 0;color:var(--red);font-weight:600}
+.contact button{margin-top:6px;padding:6px 12px;font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{margin:0;padding:7px 12px;font-size:.85rem}
+.hide{display:none}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Guwahati Blood Circle</h1><button class="ghost hide" id="lockBtn">Lock</button></div>
+<p class="sub">A private list of voluntary blood donors, for people in our circle only.</p>
+<div id="demo" class="banner hide">Demo mode: no real phone verification. Any phone works; the OTP is 123456. Data stays in this browser only.</div>
+
+<!-- GATE -->
+<section id="gate" class="panel">
+  <h2>Unlock</h2>
+  <label for="code">Circle code</label>
+  <input id="code" type="password" autocomplete="off" placeholder="The code shared with you privately">
+  <label for="phone">Mobile number</label>
+  <div class="phone"><span>+91</span><input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national"></div>
+  <button id="sendOtp">Send OTP</button>
+  <div id="otpBox" class="hide">
+    <label for="otp">6-digit OTP</label>
+    <input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <button id="verify">Verify and open</button>
+  </div>
+  <div id="rc"></div>
+  <div class="msg" id="gateMsg" role="status"></div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hide">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabFind" aria-selected="true">Find a donor</button>
+    <button role="tab" id="tabJoin" aria-selected="false">My details</button>
+  </div>
+
+  <div id="findView">
+    <div class="panel">
+      <div class="row">
+        <div><label for="fBg">Blood group</label>
+          <select id="fBg"><option value="">Any</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div><label for="fArea">Area</label><input id="fArea" placeholder="e.g. Beltola"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="fElig" checked> Only show donors who are eligible to give again</label>
+    </div>
+    <div class="panel" id="results"></div>
+  </div>
+
+  <div id="joinView" class="hide">
+    <div class="panel">
+      <h2>Register as a donor</h2>
+      <label for="name">Name</label><input id="name" maxlength="60" autocomplete="name">
+      <div class="row">
+        <div><label for="bg">Blood group</label>
+          <select id="bg"><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div><label for="age">Age</label><input id="age" inputmode="numeric" maxlength="2"></div>
+      </div>
+      <label for="area">Area in Guwahati</label><input id="area" maxlength="50">
+      <label for="last">Last donated (leave empty if never)</label><input id="last" type="date">
+      <label class="check"><input type="checkbox" id="avail" checked> I am available when someone needs blood</label>
+      <label class="check"><input type="checkbox" id="consent"> I agree that my name, blood group, area and verified mobile number are visible to members of this circle. I can delete them at any time.</label>
+      <button id="save">Save my details</button>
+      <button id="del" class="ghost hide">Delete my details</button>
+      <div class="msg" id="saveMsg" role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="module">
+/* ====== SETUP: paste your Firebase web-app config here (see README notes). Leave empty for demo mode. ====== */
+const FIREBASE = { apiKey:"AIzaSyD8-vRl65B3E_76kbqe6GMQwNsxArbAKDk", authDomain:"helpblood-af609.firebaseapp.com", projectId:"helpblood-af609", appId:"1:221518337595:web:5502f0e2f83d2dfd6eae1e" };
+/* ========================================================================================================== */
+
+const $ = s => document.querySelector(s);
+const demo = !FIREBASE.apiKey;
+const enc = new TextEncoder(), dec = new TextDecoder();
+let key = null, me = null, fb = {}, conf = null, rv = null, idleT = null, mine = null;
+
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function derive(code){
+  const m = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:enc.encode('guwahati-blood-circle-v1'), iterations:310000, hash:'SHA-256'},
+    m, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function seal(o){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(JSON.stringify(o)));
+  return {iv:b64(iv), ct:b64(ct), t:Date.now()};
+}
+async function open(r){
+  try{ return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(r.iv)}, key, unb64(r.ct)))); }
+  catch{ return null; }
+}
+
+/* ---- storage ---- */
+async function initFb(){
+  const v='10.12.2', base=`https://www.gstatic.com/firebasejs/${v}/`;
+  const [A,Au,F] = await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  const app = A.initializeApp(FIREBASE);
+  fb = {Au, F, auth:Au.getAuth(app), db:F.getFirestore(app)};
+}
+const store = {
+  async all(){
+    if(demo) return Object.entries(JSON.parse(localStorage.getItem('bc-demo')||'{}')).map(([id,r])=>({id,...r}));
+    const s = await fb.F.getDocs(fb.F.collection(fb.db,'donors'));
+    return s.docs.map(d=>({id:d.id,...d.data()}));
+  },
+  async put(id,r){
+    if(demo){const d=JSON.parse(localStorage.getItem('bc-demo')||'{}');d[id]=r;localStorage.setItem('bc-demo',JSON.stringify(d));return;}
+    await fb.F.setDoc(fb.F.doc(fb.db,'donors',id), r);
+  },
+  async del(id){
+    if(demo){const d=JSON.parse(localStorage.getItem('bc-demo')||'{}');delete d[id];localStorage.setItem('bc-demo',JSON.stringify(d));return;}
+    await fb.F.deleteDoc(fb.F.doc(fb.db,'donors',id));
+  }
+};
+
+/* ---- OTP ---- */
+$('#sendOtp').onclick = async e => {
+  const code = $('#code').value, ph = $('#phone').value.trim();
+  if(code.length < 8) return say('#gateMsg','Circle code is at least 8 characters.',1);
+  if(!/^[6-9]\d{9}$/.test(ph)) return say('#gateMsg','Enter a valid 10-digit Indian mobile number.',1);
+  e.target.disabled = true; say('#gateMsg','Sending OTP…');
+  try{
+    if(demo){ conf = {confirm: async c => { if(c!=='123456') throw 0; return {user:{uid:'demo-'+ph, phoneNumber:'+91'+ph}}; }}; }
+    else{
+      if(!fb.auth) await initFb();
+      rv = rv || new fb.Au.RecaptchaVerifier(fb.auth,'rc',{size:'invisible'});
+      conf = await fb.Au.signInWithPhoneNumber(fb.auth,'+91'+ph,rv);
+    }
+    $('#otpBox').classList.remove('hide'); say('#gateMsg','OTP sent. Enter it below.');
+  }catch{ say('#gateMsg','Could not send OTP. Check the number and try again.',1); }
+  e.target.disabled = false;
+};
+$('#verify').onclick = async e => {
+  e.target.disabled = true; say('#gateMsg','Checking…');
+  try{
+    const cred = await conf.confirm($('#otp').value.trim());
+    me = cred.user; key = await derive($('#code').value);
+    $('#code').value=''; $('#otp').value='';
+    $('#gate').classList.add('hide'); $('#app').classList.remove('hide'); $('#lockBtn').classList.remove('hide');
+    await loadMine(); await render(); bump();
+  }catch{ say('#gateMsg','Wrong OTP. Try again.',1); }
+  e.target.disabled = false;
+};
+
+/* ---- views ---- */
+const tab = n => {
+  $('#findView').classList.toggle('hide', n!=='find'); $('#joinView').classList.toggle('hide', n!=='join');
+  $('#tabFind').setAttribute('aria-selected', n==='find'); $('#tabJoin').setAttribute('aria-selected', n==='join');
+};
+$('#tabFind').onclick = () => { tab('find'); render(); };
+$('#tabJoin').onclick = () => tab('join');
+['fBg','fArea','fElig'].forEach(i => $('#'+i).addEventListener('input', () => render()));
+
+async function loadMine(){
+  const all = await store.all(); const r = all.find(x=>x.id===me.uid);
+  mine = r ? await open(r) : null;
+  if(mine){
+    $('#name').value=mine.name; $('#bg').value=mine.bg; $('#age').value=mine.age; $('#area').value=mine.area;
+    $('#last').value=mine.last||''; $('#avail').checked=mine.avail; $('#consent').checked=true; $('#del').classList.remove('hide');
+  }
+}
+$('#save').onclick = async e => {
+  const d = {name:$('#name').value.trim(), bg:$('#bg').value, age:+$('#age').value, area:$('#area').value.trim(),
+    last:$('#last').value, avail:$('#avail').checked, phone:me.phoneNumber};
+  if(!d.name||!d.bg||!d.area) return say('#saveMsg','Name, blood group and area are required.',1);
+  if(!(d.age>=18&&d.age<=65)) return say('#saveMsg','Donors must be between 18 and 65.',1);
+  if(!$('#consent').checked) return say('#saveMsg','Please tick the consent box.',1);
+  e.target.disabled = true;
+  try{ await store.put(me.uid, await seal(d)); mine=d; $('#del').classList.remove('hide'); say('#saveMsg','Saved. Thank you.',0,1); }
+  catch{ say('#saveMsg','Could not save. Try again.',1); }
+  e.target.disabled = false;
+};
+$('#del').onclick = async () => {
+  if(!confirm('Delete your details permanently?')) return;
+  await store.del(me.uid); mine=null;
+  ['name','age','area','last'].forEach(i=>$('#'+i).value=''); $('#bg').value=''; $('#consent').checked=false; $('#del').classList.add('hide');
+  say('#saveMsg','Your details are deleted.',0,1);
+};
+
+const el = (t,c,x) => { const n=document.createElement(t); if(c)n.className=c; if(x!==undefined)n.textContent=x; return n; };
+async function render(){
+  const box = $('#results'); box.replaceChildren(el('p','meta','Loading…'));
+  let rows; try{ rows = await store.all(); }catch{ return box.replaceChildren(el('p','err','Could not load donors.')); }
+  const list = []; let bad = 0;
+  for(const r of rows){ const d = await open(r); d ? list.push(d) : bad++; }
+  const bg=$('#fBg').value, ar=$('#fArea').value.trim().toLowerCase(), onlyEl=$('#fElig').checked, now=Date.now();
+  const out = list.map(d=>({d, days: d.last ? Math.floor((now-new Date(d.last))/864e5) : 9999}))
+    .filter(x => x.d.avail && (!bg||x.d.bg===bg) && (!ar||x.d.area.toLowerCase().includes(ar)) && (!onlyEl||x.days>=90))
+    .sort((a,b)=>b.days-a.days);
+  box.replaceChildren();
+  if(bad && !list.length) return box.append(el('p','err','The circle code does not match the stored data. Lock and try again.'));
+  if(!out.length) return box.append(el('p','meta','No donors match yet. Try another area or blood group.'));
+  for(const {d,days} of out){
+    const row = el('div','donor'), info = el('div');
+    row.append(el('div','bg',d.bg));
+    info.append(el('div','name',d.name), el('div','meta',d.area+' · age '+d.age));
+    info.append(el('span','tag '+(days>=90?'t-ok':'t-wait'), days>=90?'Eligible now':'Donated '+days+' days ago'));
+    const c = el('div','contact'), b = el('button','ghost','Show contact');
+    b.onclick = () => {
+      c.replaceChildren();
+      if(/^\+91\d{10}$/.test(d.phone)){
+        const a1=el('a',null,'Call '+d.phone); a1.href='tel:'+d.phone;
+        const a2=el('a',null,'WhatsApp'); a2.href='https://wa.me/'+d.phone.slice(1); a2.target='_blank'; a2.rel='noopener noreferrer';
+        c.append(a1,a2);
+      }
+    };
+    c.append(b); info.append(c); row.append(info); box.append(row);
+  }
+}
+
+/* ---- lock & helpers ---- */
+function say(sel,t,err,good){ const n=$(sel); n.textContent=t; n.className='msg'+(err?' err':good?' good':''); }
+async function lock(){ try{ if(fb.auth) await fb.Au.signOut(fb.auth); }catch{} location.reload(); }
+$('#lockBtn').onclick = lock;
+function bump(){ clearTimeout(idleT); idleT = setTimeout(lock, 5*60*1000); }
+['click','keydown','touchstart'].forEach(ev => addEventListener(ev, () => key && bump(), {passive:true}));
+if(demo) $('#demo').classList.remove('hide');
+</script>
+</body>
+</html>
